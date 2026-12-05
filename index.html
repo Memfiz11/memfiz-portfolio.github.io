@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Роман Memfiz — сайты на заказ. Лендинги от 1 000 ₽ за 1–3 дня. 3,5 года опыта, 23 готовых проекта. Быстро, аккуратно, с гарантией.">
+<meta name="theme-color" content="#05080c">
+<meta property="og:title" content="Роман Memfiz — сайты на заказ быстро и недорого">
+<meta property="og:description" content="Лендинги от 1 000 ₽ за 1–3 дня. Корпоративные сайты, магазины, доработка. 3,5 года опыта.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%2305080c'/%3E%3Ctext x='32' y='44' font-family='Georgia' font-size='30' font-weight='500' fill='%236ee7d7' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/scenes.css">
+<title>Роман Memfiz — сайты на заказ быстро и недорого</title>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- ==================== ФОНОВЫЕ СЦЕНЫ ==================== -->
+<!-- ==========================================================================
+     Фоновые сцены. Один блок .scenery на весь сайт,
+     внутри — 4 пейзажа. Скрипт переключает .is-active по мере скролла.
+     ========================================================================== -->
+<!-- ==================== ФОНОВЫЕ ФОТО ==================== -->
+<!-- Настоящие фото: две сцены гор, две города и два моря. Порядок — первые, затем вторые. -->
+<div class="scenery" id="scenery" aria-hidden="true">
+
+  <!-- 1. ГОРЫ · Абхазия, Гагрский хребет -->
+  <div class="scene scene-mountains is-active" data-scene="mountains">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Gagra_Ridge%2C_Abkhazia%2C_Clouds_over_mountains.jpg"
+         alt="" loading="eager" decoding="async" onerror="this.style.display='none'">
+  </div>
+
+  <!-- 2. ГОРОД · Дубай, Бурдж-Халифа -->
+  <div class="scene scene-city" data-scene="city">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg/3840px-Burj_Khalifa_%28worlds_tallest_building%29_and_the_Dubai_skyline_%2825781049892%29.jpg"
+         alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+  </div>
+
+  <!-- 3. МОРЕ · первое фото -->
+  <div class="scene scene-sea" data-scene="sea">
+    <img src="assets/bg/sea-1.jpg"
+         alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+  </div>
+
+  <!-- 4. ГОРЫ · Абхазия, озеро Рица -->
+  <div class="scene scene-mountains-2" data-scene="mountains-2">
+    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Abkhazia._Lake_Ritsa_P9100146_2600.jpg/3840px-Abkhazia._Lake_Ritsa_P9100146_2600.jpg"
+         alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+  </div>
+
+  <!-- 5. ГОРОД · Дубай, ночная Марина -->
+  <div class="scene scene-city-2" data-scene="city-2">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Dubai_Marina_and_skyline_from_Le_Royal_M%C3%A9ridien_Beach_Resort_and_Spa_at_night.jpg"
+         alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+  </div>
+
+  <!-- 6. МОРЕ · второе фото -->
+  <div class="scene scene-sea-2" data-scene="sea-2">
+    <img src="assets/bg/sea-2.jpg"
+         alt="" loading="lazy" decoding="async" onerror="this.style.display='none'">
+  </div>
+</div>
+<div class="dust" id="dust" aria-hidden="true"></div>
+
+
+<div class="scene-dots" id="sceneDots" aria-hidden="true"></div>
+<div class="scene-caption" id="sceneCaption">Горы Абхазии</div>
+
+<!-- ==================== ХЕДЕР ==================== -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="#hero" class="logo" aria-label="Memfiz — на главную">
+      <span class="logo-mark">M</span>
+      <span>Memfiz<small>Веб-разработка</small></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#services">Услуги и цены</a>
+      <a href="#works">Работы</a>
+      <a href="#process">Как работаю</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- МУЗЫКА: кнопка вкл/выкл + ползунок громкости (логика — assets/app.js, блок 16) -->
+      <div class="sound" id="sound" data-on="false">
+        <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false" aria-label="Включить спокойную мелодию">
+          <svg class="i-off" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.7v12.6L7.2 14.5H4z"/><path d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/></svg>
+          <svg class="i-on" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.7v12.6L7.2 14.5H4z"/><path d="M16 9.2a4 4 0 0 1 0 5.6"/><path d="M18.7 6.6a8 8 0 0 1 0 10.8"/></svg>
+        </button>
+        <input class="sound-range" id="soundRange" type="range" min="0" max="100" step="1" value="45" aria-label="Громкость мелодии">
+      </div>
+
+      <a href="#contact" class="btn btn-glass btn-sm btn-nav">Обсудить проект</a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+        <i></i><i></i><i></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="page">
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-eyebrow rv">
+      <span class="pulse"></span>
+      Свободен для заказов — <b>23 готовых проекта</b>
+    </div>
+
+    <h1 class="rv" data-d="1">
+      Сайт, который<br>
+      <em>делает деньги</em><br>
+      а не просто висит
+    </h1>
+
+    <p class="hero-sub rv" data-d="2">
+      Меня зовут <b>Роман</b>. Я собираю сайты на заказ — быстро и по адекватной цене.
+      Лендинг от <b>1 000 ₽</b> и за <b>1–3 дня</b>, корпоративный сайт за неделю.
+      Никаких «ждите месяц»: вы получаете готовый результат, пока конкуренты ещё согласовывают смету.
+    </p>
+
+    <div class="hero-actions rv" data-d="3">
+      <a href="#services" class="btn btn-solid">
+        Смотреть цены
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a href="#works" class="btn btn-glass">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l6 3.5-6 3.5z"/></svg>
+        Примеры работ
+      </a>
+    </div>
+
+    <div class="hero-facts rv" data-d="3">
+      <div class="hero-fact">
+        <div class="n"><span class="count" data-to="3.5" data-dec="1">3,5</span><sup>года</sup></div>
+        <div class="l">опыта в веб-разработке</div>
+      </div>
+      <div class="hero-fact">
+        <div class="n"><span class="count" data-to="23">0</span></div>
+        <div class="l">готовых проектов в портфолио</div>
+      </div>
+      <div class="hero-fact">
+        <div class="n"><span class="count" data-to="2">0</span><sup>дня</sup></div>
+        <div class="l">средний срок лендинга</div>
+      </div>
+      <div class="hero-fact">
+        <div class="n"><span class="count" data-to="1">0</span><sup>тыс ₽</sup></div>
+        <div class="l">стартовая цена проекта</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">
+    <span>Вниз</span>
+    <i></i>
+  </div>
+</section>
+
+<!-- ==================== УСЛУГИ И ЦЕНЫ ==================== -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="head rv">
+      <div class="kicker">Услуги и цены</div>
+      <h2>Понятные цены <em>без сюрпризов</em></h2>
+      <p>Фиксирую стоимость до начала работы. Доплат в процессе не появляется — если только вы сами не захотите расширить задачу.</p>
+    </div>
+
+    <div class="services">
+      <article class="card rv">
+        <div class="card-top">
+          <div class="card-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+          <span class="card-tag">Хит</span>
+        </div>
+        <h3>Лендинг</h3>
+        <p>Одна страница под конкретную услугу или запуск рекламы.</p>
+        <ul>
+          <li>Дизайн под ваш бренд</li>
+          <li>Форма заявки и кнопки связи</li>
+          <li>Адаптив под телефоны</li>
+          <li>Подключение аналитики</li>
+          <li>Домен и хостинг — помогу настроить</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price">
+            <span class="from">от</span>
+            <span class="val">1 000 <small>₽</small></span>
+          </div>
+          <div class="term"><b>1–3 дня</b>срочно — за сутки</div>
+        </div>
+      </article>
+
+      <article class="card card-hot rv" data-d="1">
+        <div class="card-top">
+          <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+          <span class="card-tag">Быстрее всех</span>
+        </div>
+        <h3>Срочный сайт</h3>
+        <p>Горит запуск или нужно «вчера»? Собираю за сутки.</p>
+        <ul>
+          <li>Готовый шаблон + ваш контент</li>
+          <li>Запуск за 24 часа</li>
+          <li>Работаю вечером и в выходные</li>
+          <li>Созвон и правки в день сдачи</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price">
+            <span class="from">от</span>
+            <span class="val">3 100 <small>₽</small></span>
+          </div>
+          <div class="term"><b>24 часа</b>от старта до ссылки</div>
+        </div>
+      </article>
+
+      <article class="card rv" data-d="2">
+        <div class="card-top">
+          <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M9 21v-7h6v7"/><path d="M9 11h6"/></svg></div>
+          <span class="card-tag">Для бизнеса</span>
+        </div>
+        <h3>Корпоративный сайт</h3>
+        <p>5–15 страниц: услуги, о компании, контакты, блог.</p>
+        <ul>
+          <li>Продуманная структура</li>
+          <li>Удобная админка — правите сами</li>
+          <li>Каталог услуг или товаров</li>
+          <li>Базовое SEO под поиск</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price">
+            <span class="from">от</span>
+            <span class="val">6 000 <small>₽</small></span>
+          </div>
+          <div class="term"><b>4–7 дней</b>по этапам</div>
+        </div>
+      </article>
+
+      <article class="card rv">
+        <div class="card-top">
+          <div class="card-ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L22 7H6"/></svg></div>
+          <span class="card-tag">Продажи</span>
+        </div>
+        <h3>Интернет-магазин</h3>
+        <p>Каталог, корзина, оплата и управление заказами.</p>
+        <ul>
+          <li>Фильтры и поиск по товарам</li>
+          <li>Онлайн-оплата и доставка</li>
+          <li>Панель управления товарами</li>
+          <li>Уведомления о заказах</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price">
+            <span class="from">от</span>
+            <span class="val">11 000 <small>₽</small></span>
+          </div>
+          <div class="term"><b>10–14 дней</b>с обучением</div>
+        </div>
+      </article>
+
+      <article class="card rv" data-d="1">
+        <div class="card-top">
+          <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div>
+          <span class="card-tag">Починю</span>
+        </div>
+        <h3>Доработка сайта</h3>
+        <p>Есть сайт, но он тормозит, ломается или стыдно показать.</p>
+        <ul>
+          <li>Правки вёрстки и багов</li>
+          <li>Ускорение загрузки</li>
+          <li>Адаптация под мобильные</li>
+          <li>Перенос на другой хостинг</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price">
+            <span class="from">от</span>
+            <span class="val">2 500 <small>₽</small></span>
+          </div>
+          <div class="term"><b>от 3 часов</b>смотрю бесплатно</div>
+        </div>
+      </article>
+
+      <article class="card rv" data-d="2">
+        <div class="card-top">
+          <div class="card-ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8v4l3 2"/></svg></div>
+          <span class="card-tag">Спокойствие</span>
+        </div>
+        <h3>Поддержка</h3>
+        <p>Слежу за сайтом, пока вы занимаетесь бизнесом.</p>
+        <ul>
+          <li>Резервные копии</li>
+          <li>Обновления и мониторинг</li>
+          <li>Правки контента</li>
+          <li>Ответ в течение пары часов</li>
+        </ul>
+        <div class="card-foot">
+          <div class="price">
+            <span class="from">от</span>
+            <span class="val">1 500 <small>₽ / мес</small></span>
+          </div>
+          <div class="term"><b>Бессрочно</b>без договора на год</div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Сроки -->
+    <div class="speed rv">
+      <div class="speed-row">
+        <div class="speed-name">Лендинг<span>Одна страница под услугу</span></div>
+        <div class="speed-bar" data-fill="14"><i></i></div>
+        <div class="speed-days">1–3<small>дня</small></div>
+      </div>
+      <div class="speed-row">
+        <div class="speed-name">Срочный запуск<span>Горит реклама или дедлайн</span></div>
+        <div class="speed-bar" data-fill="6"><i></i></div>
+        <div class="speed-days">24<small>часа</small></div>
+      </div>
+      <div class="speed-row">
+        <div class="speed-name">Корпоративный<span>5–15 страниц с админкой</span></div>
+        <div class="speed-bar" data-fill="42"><i></i></div>
+        <div class="speed-days">4–7<small>дней</small></div>
+      </div>
+      <div class="speed-row">
+        <div class="speed-name">Интернет-магазин<span>Каталог, оплата, заказы</span></div>
+        <div class="speed-bar" data-fill="80"><i></i></div>
+        <div class="speed-days">10–14<small>дней</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== РАБОТЫ ==================== -->
+<section class="section" id="works">
+  <div class="container">
+    <div class="head rv">
+      <div class="kicker">Портфолио</div>
+      <h2>23 готовых <em>проекта</em></h2>
+      <p>Живые работы: нажмите на карточку — откроется просмотр на ноутбуке и iPhone.</p>
+    </div>
+
+    <div class="works">
+      <!-- Живая работа: клик по карточке открывает просмотр (ПК / телефон) -->
+      <article class="work rv" data-cat="landing">
+        <a class="work-art work-art-demo" href="demo/burmalda/preview.html" aria-label="Открыть Burmalda — просмотр на компьютере и телефоне">
+          <div class="glow" style="background:radial-gradient(circle,#c9a76b,transparent 70%)"></div>
+          <div class="demo-shots">
+            <div class="dev dev-laptop">
+              <div class="lap-screen"><iframe src="demo/burmalda/index.html" title="Burmalda на ноутбуке" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+              <div class="lap-base"></div>
+            </div>
+            <div class="dev dev-iphone">
+              <div class="ph-screen">
+                <div class="ph-island" aria-hidden="true"></div>
+                <iframe src="demo/burmalda/index.html" title="Burmalda на iPhone" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>
+                <div class="ph-home" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <span class="work-open">Смотреть проект <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </a>
+        <div class="work-body">
+          <div class="work-tags"><span>Лендинг</span><span>Ресторан</span><span>Адаптив</span></div>
+          <h3>Burmalda — авторский ресторан</h3>
+          <p>Меню, галерея зала и бронь стола. Открывается на телефоне и компьютере.</p>
+          <div class="work-foot">
+            <span class="wres"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg> Один клик — и сайт открыт</span>
+            <a href="demo/burmalda/preview.html" class="wlink">Смотреть <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Живая работа: редакционный сайт-портфолио -->
+      <article class="work rv" data-cat="landing" data-d="1">
+        <a class="work-art work-art-demo" href="demo/editorial/preview.html" aria-label="Открыть редакционное портфолио — просмотр на компьютере и телефоне">
+          <div class="glow" style="background:radial-gradient(circle,#f4f1ec,transparent 70%)"></div>
+          <div class="demo-shots">
+            <div class="dev dev-laptop">
+              <div class="lap-screen"><iframe src="demo/editorial/index.html" title="Редакционное портфолио на ноутбуке" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
+              <div class="lap-base"></div>
+            </div>
+            <div class="dev dev-iphone">
+              <div class="ph-screen">
+                <div class="ph-island" aria-hidden="true"></div>
+                <iframe src="demo/editorial/index.html" title="Редакционное портфолио на iPhone" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe>
+                <div class="ph-home" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <span class="work-open">Смотреть проект <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+        </a>
+        <div class="work-body">
+          <div class="work-tags"><span>Портфолио</span><span>Editorial</span><span>Адаптив</span></div>
+          <h3>Сайт-портфолио — редакционный стиль</h3>
+          <p>Светлая галерейная вёрстка: крупная типографика, сетка из шести кейсов, отдельная страница разбора проекта.</p>
+          <div class="work-foot">
+            <span class="wres"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg> Собран в одной сессии</span>
+            <a href="demo/editorial/preview.html" class="wlink">Смотреть <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Новые работы добавляйте копией блока выше: .dev-laptop / .dev-iphone + название -->
+    </div>
+
+    <div class="note rv">
+      <p><b>Хотите так же?</b> Соберу сайт под ваш бизнес — с живым превью, которое можно листать на телефоне.</p>
+      <a href="#contact" class="btn btn-glass">
+        Обсудить проект
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ПРОЦЕСС ==================== -->
+<section class="section" id="process">
+  <div class="container">
+    <div class="head rv">
+      <div class="kicker">Как я работаю</div>
+      <h2>Четыре шага <em>и готово</em></h2>
+      <p>Никакой бюрократии: обсуждаем задачу в мессенджере, я называю цену и срок, дальше просто делаю.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step rv">
+        <div class="num">Шаг 01</div>
+        <h4>Созвон или переписка</h4>
+        <p>Пятнадцати минут хватает, чтобы понять задачу. Сразу говорю цену и срок — без «уточню позже».</p>
+      </div>
+      <div class="step rv" data-d="1">
+        <div class="num">Шаг 02</div>
+        <h4>Предоплата и старт</h4>
+        <p>Обычно половина суммы. В этот же день начинаю — вы видите прогресс по ссылке.</p>
+      </div>
+      <div class="step rv" data-d="2">
+        <div class="num">Шаг 03</div>
+        <h4>Сборка сайта</h4>
+        <p>Дизайн, вёрстка, подключение форм и анимаций. Правки вносим на ходу, а не после сдачи.</p>
+      </div>
+      <div class="step rv" data-d="3">
+        <div class="num">Шаг 04</div>
+        <h4>Ссылка и доступы</h4>
+        <p>Ставлю на хостинг, подключаю домен, отдаю все пароли и короткую инструкцию. Месяц правок — бесплатно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ОТЗЫВЫ ==================== -->
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="head rv">
+      <div class="kicker">Отзывы</div>
+      <h2>Что говорят <em>клиенты</em></h2>
+      <p>Три коротких отзыва. Замените на реальные — лучше всего работают скриншоты из мессенджеров.</p>
+    </div>
+
+    <div class="reviews">
+      <article class="review rv">
+        <div class="quote-mark">“</div>
+        <p>Нужен был сайт срочно, под запуск рекламы. Роман сделал за сутки, ещё и помог с текстами. Заявки пошли на следующий день.</p>
+        <div class="author">
+          <div class="ava ava-1">А</div>
+          <div><b>Анна К.</b><span>Репетитор</span></div>
+        </div>
+      </article>
+
+      <article class="review rv" data-d="1">
+        <div class="quote-mark">“</div>
+        <p>Цена была ниже, чем у трёх других исполнителей, а сделано аккуратнее. Отдельно порадовало, что научил самому менять тексты на сайте.</p>
+        <div class="author">
+          <div class="ava ava-2">Д</div>
+          <div><b>Дмитрий С.</b><span>Строительная фирма</span></div>
+        </div>
+      </article>
+
+      <article class="review rv" data-d="2">
+        <div class="quote-mark">“</div>
+        <p>Старый сайт грузился вечность. Роман за два дня всё починил, объяснил, что было не так, и не пропал после оплаты.</p>
+        <div class="author">
+          <div class="ava ava-3">М</div>
+          <div><b>Марина Л.</b><span>Магазин кофе</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="head rv">
+      <div class="kicker">Вопросы</div>
+      <h2>Коротко о <em>главном</em></h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq rv">
+        <button class="faq-q" type="button">Почему так дешево? <span class="faq-sign"></span></button>
+        <div class="faq-a"><p>Я работаю сам, без офиса, менеджеров и отдела продаж — эти расходы обычно и составляют большую часть цены в агентстве. За 3,5 года я собрал свои библиотеки шаблонов и компонентов, поэтому простой лендинг занимает день, а не неделю. Цена низкая не за счёт качества: вёрстка чистая, сайт быстрый, правки и поддержка включены. Если сомневаетесь — посмотрите работы и напишите, покажу весь процесс по шагам.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="faq-q" type="button">Реально сделать за сутки? <span class="faq-sign"></span></button>
+        <div class="faq-a"><p>Да, если у вас есть тексты и фото. Срочный тариф — это готовый проверенный шаблон, в который я ставлю ваш контент, подключаю форму и запускаю. Если материалов нет, помогаю собрать их за пару часов и сдаю на следующий день.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="faq-q" type="button">Как происходит оплата? <span class="faq-sign"></span></button>
+        <div class="faq-a"><p>Половина вперёд, половина после сдачи. Для небольших правок — оплата по факту. Работаю с самозанятым статусом: даю чек, при необходимости оформляем договор.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="faq-q" type="button">Смогу ли я сам менять сайт? <span class="faq-sign"></span></button>
+        <div class="faq-a"><p>Да. Подключаю простую админку и записываю видео на 5–7 минут: где поменять текст, цену или фото. Если что-то непонятно — пишете мне, показываю на созвоне.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="faq-q" type="button">Что нужно от меня для старта? <span class="faq-sign"></span></button>
+        <div class="faq-a"><p>Минимум: чем занимаетесь и что должно быть на сайте. Логотип, фото и тексты — по желанию, помогу дособрать. Домен и хостинг можно взять мои или ваши, настрою и то и другое.</p></div>
+      </div>
+      <div class="faq rv">
+        <button class="faq-q" type="button">А если мне не понравится? <span class="faq-sign"></span></button>
+        <div class="faq-a"><p>Правки входят в стоимость, и мы доводим результат до состояния «нравится». Первый месяц после сдачи исправляю всё бесплатно. Если работа вообще не подошла на этапе макета — возвращаю предоплату.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== КОНТАКТЫ ==================== -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="contact rv">
+      <div class="vcard-in">
+        <div class="vcard-top">
+          <div class="kicker">Контакты</div>
+          <span class="vcard-live"><i></i>Отвечаю в течение часа</span>
+        </div>
+
+        <h2>Напишите&nbsp;мне<br><em>в Telegram</em></h2>
+        <p class="lead">Без форм и лишних шагов: откройте чат, напишите пару слов о задаче — сразу скажу цену и срок. Консультация бесплатная, даже если в итоге не закажете.</p>
+
+        <!-- Единственный контакт на сайте. Логика — assets/app.js, объект CONTACTS -->
+        <a class="vcard-btn" href="https://t.me/neromchika" target="_blank" rel="noopener" data-tg="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 4.5L2.8 11.6c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 1.8 5.6c.2.6.4.8 1 .8.4 0 .7-.2 1-.4l2.4-1.8 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.6-1.4z"/></svg>
+          <span><b id="tgHandle">@neromchika</b><small>Открыть чат и написать напрямую</small></span>
+          <svg class="vcard-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+
+        <div class="vcard-meta">
+          <div><span class="k">Кто пишет</span><span class="v">Роман, веб-разработчик</span></div>
+          <div><span class="k">Срок ответа</span><span class="v">до 1 часа, 10:00–22:00 МСК</span></div>
+          <div><span class="k">Начать можно с</span><span class="v">«Нужен лендинг» — дальше подскажу</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ФУТЕР ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="f-brand">
+        <a href="#hero" class="logo">
+          <span class="logo-mark">M</span>
+          <span>Memfiz<small>Веб-разработка</small></span>
+        </a>
+        <p>Сайты на заказ: лендинги, корпоративные страницы, магазины и доработка. Быстро, аккуратно, по адекватной цене.</p>
+      </div>
+      <div class="f-cols">
+        <div class="f-col">
+          <h5>Разделы</h5>
+          <a href="#services">Услуги и цены</a>
+          <a href="#works">Работы</a>
+          <a href="#process">Как работаю</a>
+          <a href="#faq">Вопросы</a>
+        </div>
+        <div class="f-col">
+          <h5>Связь</h5>
+          <a href="https://t.me/neromchika" target="_blank" rel="noopener" data-tg="footer">Telegram · @neromchika</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© <span id="year">2026</span> Роман Memfiz. Сайты на заказ.</div>
+      <a href="#hero" class="top-btn" aria-label="Наверх">
+        <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /.page -->
+
+<script src="assets/app.js"></script>
+</body>
+</html>
